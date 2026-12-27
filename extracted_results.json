@@ -1,0 +1,44 @@
+[
+    {
+        "filename": "resume.pdf",
+        "file_type": "pdf",
+        "total_pages": 2,
+        "metadata": {
+            "format": "PDF 1.7",
+            "title": "",
+            "author": "",
+            "subject": "",
+            "keywords": "",
+            "creator": "",
+            "producer": "",
+            "creationDate": "",
+            "modDate": "",
+            "trapped": "",
+            "encryption": null
+        },
+        "pages": [
+            {
+                "page_number": 1,
+                "text": "Resume - Garima"
+            },
+            {
+                "page_number": 2,
+                "text": "Skills: Python, Java, C++"
+            }
+        ],
+        "status": "success"
+    },
+    {
+        "filename": "notes.txt",
+        "file_type": "txt",
+        "total_pages": 1,
+        "metadata": {},
+        "pages": [
+            {
+                "page_number": 1,
+                "text": "These are sample notes for document extraction."
+            }
+        ],
+        "status": "success"
+    }
+]

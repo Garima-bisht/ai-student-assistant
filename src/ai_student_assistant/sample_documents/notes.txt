@@ -1,0 +1,11 @@
+Extraction Test Notes
+=====================
+
+This is a simple text file for testing file extraction.
+
+Topics:
+- Python basics
+- File handling
+- PDF and TXT extraction
+
+Sample sentence: The quick brown fox jumps over the lazy dog.
