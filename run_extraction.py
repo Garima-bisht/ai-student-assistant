@@ -1,43 +1,27 @@
-﻿from pathlib import Path
-import pymupdf
+﻿import sys
+from pathlib import Path
 
 from ai_student_assistant.document_parser import (
     extract_multiple,
     save_as_json
 )
 
-# Create sample documents folder
-folder = Path("sample_documents")
-folder.mkdir(exist_ok=True)
+if len(sys.argv) < 2:
+    print("Please provide PDF or TXT file paths.")
+    sys.exit(1)
 
-# Create sample PDF
-pdf = pymupdf.open()
+file_paths = [Path(path) for path in sys.argv[1:]]
 
-page1 = pdf.new_page()
-page1.insert_text((50, 50), "Resume - Garima")
+print("\nProcessing documents...")
 
-page2 = pdf.new_page()
-page2.insert_text((50, 50), "Skills: Python, Java, C++")
+results = extract_multiple(file_paths)
 
-pdf.save(folder / "resume.pdf")
-pdf.close()
+output_path = Path("extracted_results.json")
+save_as_json(results, output_path)
 
-# Create sample TXT
-(folder / "notes.txt").write_text(
-    "These are sample notes for document extraction.",
-    encoding="utf-8"
-)
-
-# Extract documents
-results = extract_multiple([
-    folder / "resume.pdf",
-    folder / "notes.txt"
-])
-
-# Generate JSON
-save_as_json(results, "extracted_results.json")
-
-print("\nExtraction completed!")
+print("\nMultiple Document Extraction Results")
 
 for result in results:
-    print(result["filename"], ":", result["status"])
+    print(f"{result['filename']} : {result['status']}")
+
+print(f"\nJSON saved to: {output_path.resolve()}")
