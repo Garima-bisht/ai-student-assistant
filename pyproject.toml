@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "langchain-text-splitters>=1.2.0",
     "pymupdf>=2.3",
     "requests>=2.34.2",
 ]
